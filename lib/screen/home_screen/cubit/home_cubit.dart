@@ -29,8 +29,9 @@ import '../../../style/string.dart';
     Future<void> getUser() async {
       try {
         emit(HomeLoadingState());
+
         final data = await ApiService.instance
-            .getRequest(homeUrl);
+            .getRequest("https://jsonplaceholder.typicode.com/posts");
 
         if (data is List) {
           userList = data.asMap().entries.map((entry) {

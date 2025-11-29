@@ -21,7 +21,9 @@ class UserDetailCubit extends Cubit<UserDetailState> {
 
     try {
       emit(UserDetailLoading());
-      final jsonData = await ApiService.instance.getRequest("$baseUrl$id");
+
+      final jsonData = await ApiService.instance
+          .getRequest("https://jsonplaceholder.typicode.com/posts/$id");
 
       final user = UserDetailResponceModel.fromJson(jsonData);
 
